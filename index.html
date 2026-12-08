@@ -67,8 +67,8 @@ h2{font-size:clamp(28px,3.4vw,38px);line-height:1.05;margin:0 0 8px;font-weight:
 .note{font-size:13px;color:var(--soft);margin-top:10px}
 </style>
 <section class="wrap sec" id="bracket">
-  <h2>Projected bracket: chalk sends the Jerkers to Noogie</h2>
-  <p class="lead">If every team lands at its most likely seed, the Shankers get the bye, the Jerkers draw Noogie Monsters, and The Chosen Won get Team Fart.</p>
+  <h2>Projected bracket: chalk sends Breeceka to Noogie</h2>
+  <p class="lead">If every team lands at its most likely seed, the Shankers get the bye, Breeceka draw Noogie Monsters, and The Chosen Won get Team Fart.</p>
   <div class="scroll"><div class="bk" id="bk"></div></div>
   <p class="note">Most likely seed per team from Fantasy Football Hub. Assumes the 1 seed gets a bye and top seeds face the lowest remaining seeds.</p>
 </section>
@@ -147,21 +147,21 @@ h2{font-size:clamp(28px,3.4vw,38px);line-height:1.05;margin:0 0 8px;font-weight:
 @media(max-width:520px){.gotw{grid-template-columns:minmax(0,1fr)}.gotw .vs{margin:0 auto}.stats{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="wrap sec" id="gotw">
-  <h2>Game of the week: Jerkers vs The Chosen Won</h2>
+  <h2>Game of the week: Breeceka vs The Chosen Won</h2>
   <p class="lead">No matchup moves the bracket more. It's win-and-in for both sides.</p>
   <div class="gotw">
-    <div class="tm"><div class="nm">Grandma Joe's Jerkers</div><div class="rc">7-6 · L3 · 1,501.82 PF</div></div>
+    <div class="tm"><div class="nm">Who Stole The Breeceka</div><div class="rc">7-6 · L3 · 1,501.82 PF</div></div>
     <div class="vs">VS</div>
     <div class="tm"><div class="nm">The Chosen Won</div><div class="rc">6-7 · W1 · 1,575.12 PF</div></div>
     <div class="stats">
-      <div><b>96.9%</b>Jerkers playoff odds</div>
+      <div><b>96.9%</b>Breeceka playoff odds</div>
       <div><b>1,625.50</b>Points allowed by Chosen Won, most in league</div>
       <div><b>58.6%</b>Chosen Won playoff odds</div>
     </div>
   </div>
   <div class="body">
-    <p>The Jerkers have dropped three straight. The Chosen Won have scored more points than anyone in the league but have also allowed the most, which is how the league's best offense ended up under .500.</p>
-    <p>A Jerkers win locks them in at 8-6 and pushes The Chosen Won to the edge, needing 1 Algo to win and both GoldenShower and Gryu to lose. A Chosen Won win puts both teams at 7-7. The Chosen Won would be in on points, and the Jerkers would be left sweating the CHRIStening vs 1 Algo result.</p>
+    <p>Breeceka have dropped three straight. The Chosen Won have scored more points than anyone in the league but have also allowed the most, which is how the league's best offense ended up under .500.</p>
+    <p>A Breeceka win locks them in at 8-6 and pushes The Chosen Won to the edge, needing 1 Algo to win and both GoldenShower and Gryu to lose. A Chosen Won win puts both teams at 7-7. The Chosen Won would be in on points, and Breeceka would be left sweating the CHRIStening vs 1 Algo result.</p>
     <p><b>Also worth watching:</b> the CHRIStening vs 1 Algo 5 Wins. If the CHRIStening win, as many as six teams could finish 7-7, and total points sort out the last spots.</p>
   </div>
 </section>
@@ -201,7 +201,7 @@ const T=[
 ['Team Fart (dart)','Ian Emro','9-4',1460.76,1287.30,'W4','Clinched'],
 ['Stinky Stinky','Ridge Youngbauer','9-4',1448.92,1347.44,'L1','Clinched'],
 ['1 Algo 5 Wins','Sam Kodrin','7-6',1504.58,1421.80,'L2','97.5%'],
-["Grandma Joe's Jerkers",'Luka Bajich','7-6',1501.82,1484.62,'L3','96.9%'],
+["Who Stole The Breeceka",'Luka Bajich','7-6',1501.82,1484.62,'L3','96.9%'],
 ['The Chosen Won','Logan Gilbert','6-7',1575.12,1625.50,'W1','58.6%'],
 ['the CHRIStening','Zach Patrick','6-7',1452.34,1413.92,'L1','20.2%'],
 ['Matthew GoldenShower','Nathan Helphenstine','6-7',1440.38,1485.94,'L1','24.1%'],
@@ -214,7 +214,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const f2=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const rec=name=>T.find(r=>r[0]===name)[2];
 
-const G=[['Glum City Shankers','Stinky Stinky','1 seed on the line'],['Alec pierced my tit','Team Fart (dart)','Fart needs it for No. 1'],["Grandma Joe's Jerkers",'The Chosen Won','Win and in, both'],['the CHRIStening','1 Algo 5 Wins','Algo win and in'],['Captain Gryu The Winter Soldier',"We don't BOlieve",'Gryu must win'],['Noogie Monsters','There Is Hope','Noogie chasing No. 1'],['Gaeleb williams','Matthew GoldenShower','GoldenShower must win']];
+const G=[['Glum City Shankers','Stinky Stinky','1 seed on the line'],['Alec pierced my tit','Team Fart (dart)','Fart needs it for No. 1'],["Who Stole The Breeceka",'The Chosen Won','Win and in, both'],['the CHRIStening','1 Algo 5 Wins','Algo win and in'],['Captain Gryu The Winter Soldier',"We don't BOlieve",'Gryu must win'],['Noogie Monsters','There Is Hope','Noogie chasing No. 1'],['Gaeleb williams','Matthew GoldenShower','GoldenShower must win']];
 document.getElementById('ticker').insertAdjacentHTML('beforeend',G.map(g=>`<div class="game"><b>${esc(g[0])}</b><span>${rec(g[0])}</span><br><b>${esc(g[1])}</b><span>${rec(g[1])}</span><i>${esc(g[2])}</i></div>`).join(''));
 
 const ink='var(--ink)',soft='var(--soft)',line='var(--bar)',red='var(--red)';
@@ -223,13 +223,13 @@ const sd=n=>`<tspan fill="${red}" font-weight="700">${n}</tspan>  `;
 document.getElementById('bk').innerHTML=`<svg viewBox="0 0 760 400" role="img" aria-label="Projected playoff bracket"><g font-size="12" font-weight="700" fill="${soft}"><text x="24" y="28">FIRST ROUND</text><text x="290" y="28">SEMIFINALS</text><text x="556" y="28">CHAMPIONSHIP</text></g><g fill="none" stroke="${line}" stroke-width="1.5"><path d="M234 69H262V149H290"/><path d="M234 149H262"/><path d="M234 249H262V309H290"/><path d="M234 349H262V309"/><path d="M500 149H528V229H556"/><path d="M500 309H528V229"/></g>`+
 bx(24,40,210,sd(1)+'Glum City Shankers','First-round bye',true,true)+
 bx(24,120,210,sd(4)+'Stinky Stinky',sd(5)+'1 Algo 5 Wins')+
-bx(24,220,210,sd(2)+'Noogie Monsters',sd(7)+"Grandma Joe’s Jerkers")+
+bx(24,220,210,sd(2)+'Noogie Monsters',sd(7)+"Who Stole The Breeceka")+
 bx(24,320,210,sd(3)+'Team Fart (dart)',sd(6)+'The Chosen Won')+
 bx(290,120,210,sd(1)+'Glum City Shankers','Winner of 4 vs 5',false,true)+
 bx(290,280,210,'Winner of 2 vs 7','Winner of 3 vs 6')+
 `<rect x="556" y="200" width="180" height="58" rx="6" fill="var(--strip)"/><text x="646" y="226" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="20" font-weight="800" fill="#fff">FORTNITERS TITLE</text><text x="646" y="246" text-anchor="middle" font-size="12" fill="#aeb3ba">Semifinal winners</text></svg>`;
 
-const O=[['1 Algo 5 Wins',97.51,1],["Grandma Joe's Jerkers",96.86,1],['The Chosen Won',58.6,1],['Matthew GoldenShower',24.06,0],['the CHRIStening',20.22,0],['Captain Gryu The Winter Soldier',2.75,0],['There Is Hope',0,0],['Alec pierced my tit',0,0]];
+const O=[['1 Algo 5 Wins',97.51,1],["Who Stole The Breeceka",96.86,1],['The Chosen Won',58.6,1],['Matthew GoldenShower',24.06,0],['the CHRIStening',20.22,0],['Captain Gryu The Winter Soldier',2.75,0],['There Is Hope',0,0],['Alec pierced my tit',0,0]];
 document.getElementById('odds-rows').innerHTML=O.map(o=>`<div class="row${o[2]?' win':''}"><div class="t">${esc(o[0])}</div><div class="tr"><div class="f" style="width:${Math.max(o[1],0.6)}%"></div></div><div class="v">${o[1]?o[1].toFixed(1)+'%':'~0%'}</div></div>`).join('');
 
 const S=[['Shankers',56.69,'var(--red)'],['Noogie',27.43,'color-mix(in srgb,var(--red) 62%,#555)'],['Stinky',9.43,'#6b6f76'],['Team Fart',6.45,'#9a9ea5']];
@@ -245,13 +245,13 @@ const SC=[
 document.getElementById('seed-cards').innerHTML=SC.map(card).join('');
 
 const BC=[
-{hot:1,tag:'97.5% · win and in',name:'1 Algo 5 Wins',meta:'7-6 · L2 · plays the CHRIStening',p:'A win clinches at 8-6. With a loss, they are in unless enough 7-7 teams pass them in points: two if the Jerkers win, three if The Chosen Won wins.',li:['Threats: the CHRIStening (52.24 behind), GoldenShower if he wins (64.20 behind), Gryu if he wins (123.20 behind).']},
-{hot:1,tag:'96.9% · win and in',name:"Grandma Joe's Jerkers",meta:'7-6 · L3 · plays The Chosen Won',p:'Three straight losses turned a comfortable spot into a nervy one. Beat The Chosen Won and they are in. With a loss:',li:['If 1 Algo wins: in as long as they stay ahead of GoldenShower (61.44 ahead) and Gryu (120.44 ahead) in points, whichever of them wins.','If the CHRIStening wins: at most one of 1 Algo (2.76 ahead), the CHRIStening (49.48 behind), and GoldenShower or Gryu if they win can finish with more points.']},
-{hot:1,tag:'58.6% · win and in',name:'The Chosen Won',meta:'6-7 · W1 · plays the Jerkers',p:'The top scorer in the league at 1,575.12 points. A win gets them in, since they would lead every 7-7 team in points by 70 or more.',li:['With a loss: need 1 Algo to win and both GoldenShower and Gryu to lose. Seventh then goes to a 6-8 team, and they have the most points of any of them.']},
-{tag:'24.1% · needs help',name:'Matthew GoldenShower',meta:'6-7 · L1 · plays Gaeleb williams',p:'Has to win.',li:['Dream scenario: the Jerkers and 1 Algo both win. He is then in unless Gryu also wins and makes up a 59.00-point deficit.','Otherwise: pass someone in the 7-7 logjam in points: the CHRIStening (11.96 ahead), the Jerkers (61.44 ahead) or 1 Algo (64.20 ahead).']},
-{tag:'20.2% · needs help',name:'the CHRIStening',meta:'6-7 · L1 · plays 1 Algo 5 Wins',p:'Has to beat 1 Algo.',li:['If the Jerkers win: a top-two points finish among the 7-7 teams. Beating 1 Algo by 52.25+ does it; otherwise stay ahead of GoldenShower (leads by 11.96) and Gryu (leads by 70.96).','If The Chosen Won win: a top-three points finish among as many as six 7-7 teams.','A loss all but ends it: they would need to pass The Chosen Won by 122.78 points.']},
-{tag:'2.8% · needs a lot',name:'Captain Gryu The Winter Soldier',meta:"6-7 · L2 · plays We don't BOlieve",p:'Has to win.',li:['Cleanest path: the Jerkers and 1 Algo win and GoldenShower loses, leaving Gryu alone at 7-7.','Otherwise Gryu has the fewest points of any 7-7 team and must pass GoldenShower by 59.00+.']},
-{tag:'~0% · miracle',name:'There Is Hope',meta:'5-8 · W2 · plays Noogie Monsters',p:'The name says it all.',li:['Beat Noogie; the Jerkers and 1 Algo win; GoldenShower and Gryu lose.','Then finish ahead of The Chosen Won (183.86 behind), the CHRIStening (61.08 behind) and GoldenShower (49.12 behind) in points.']},
+{hot:1,tag:'97.5% · win and in',name:'1 Algo 5 Wins',meta:'7-6 · L2 · plays the CHRIStening',p:'A win clinches at 8-6. With a loss, they are in unless enough 7-7 teams pass them in points: two if Breeceka win, three if The Chosen Won wins.',li:['Threats: the CHRIStening (52.24 behind), GoldenShower if he wins (64.20 behind), Gryu if he wins (123.20 behind).']},
+{hot:1,tag:'96.9% · win and in',name:"Who Stole The Breeceka",meta:'7-6 · L3 · plays The Chosen Won',p:'Three straight losses turned a comfortable spot into a nervy one. Beat The Chosen Won and they are in. With a loss:',li:['If 1 Algo wins: in as long as they stay ahead of GoldenShower (61.44 ahead) and Gryu (120.44 ahead) in points, whichever of them wins.','If the CHRIStening wins: at most one of 1 Algo (2.76 ahead), the CHRIStening (49.48 behind), and GoldenShower or Gryu if they win can finish with more points.']},
+{hot:1,tag:'58.6% · win and in',name:'The Chosen Won',meta:'6-7 · W1 · plays Breeceka',p:'The top scorer in the league at 1,575.12 points. A win gets them in, since they would lead every 7-7 team in points by 70 or more.',li:['With a loss: need 1 Algo to win and both GoldenShower and Gryu to lose. Seventh then goes to a 6-8 team, and they have the most points of any of them.']},
+{tag:'24.1% · needs help',name:'Matthew GoldenShower',meta:'6-7 · L1 · plays Gaeleb williams',p:'Has to win.',li:['Dream scenario: Breeceka and 1 Algo both win. He is then in unless Gryu also wins and makes up a 59.00-point deficit.','Otherwise: pass someone in the 7-7 logjam in points: the CHRIStening (11.96 ahead), Breeceka (61.44 ahead) or 1 Algo (64.20 ahead).']},
+{tag:'20.2% · needs help',name:'the CHRIStening',meta:'6-7 · L1 · plays 1 Algo 5 Wins',p:'Has to beat 1 Algo.',li:['If Breeceka win: a top-two points finish among the 7-7 teams. Beating 1 Algo by 52.25+ does it; otherwise stay ahead of GoldenShower (leads by 11.96) and Gryu (leads by 70.96).','If The Chosen Won win: a top-three points finish among as many as six 7-7 teams.','A loss all but ends it: they would need to pass The Chosen Won by 122.78 points.']},
+{tag:'2.8% · needs a lot',name:'Captain Gryu The Winter Soldier',meta:"6-7 · L2 · plays We don't BOlieve",p:'Has to win.',li:['Cleanest path: Breeceka and 1 Algo win and GoldenShower loses, leaving Gryu alone at 7-7.','Otherwise Gryu has the fewest points of any 7-7 team and must pass GoldenShower by 59.00+.']},
+{tag:'~0% · miracle',name:'There Is Hope',meta:'5-8 · W2 · plays Noogie Monsters',p:'The name says it all.',li:['Beat Noogie; Breeceka and 1 Algo win; GoldenShower and Gryu lose.','Then finish ahead of The Chosen Won (183.86 behind), the CHRIStening (61.08 behind) and GoldenShower (49.12 behind) in points.']},
 {tag:'0% · eliminated in practice',name:'Alec pierced my tit',meta:'5-8 · W1 · plays Team Fart (dart)',p:'Same path as There Is Hope, but 336.58 points behind The Chosen Won. ESPN has already marked this team eliminated.'}];
 document.getElementById('bubble-cards').innerHTML=BC.map(card).join('');
 
