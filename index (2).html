@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortniters Week 14 Preview</title>
+<meta name="claude:search" content="A sports-section style preview of the final week of a 14-team fantasy football league's regular season. It lays out every team's playoff and 1-seed scenarios, a projected playoff bracket, playoff odds bars, a game of the week and full standings. Looks like a sports news site's playoff picture article, with a red and black scoreboard strip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday sports-section preview, punchy but exact
+   IDEA a sports network's "playoff picture" article page with a scoreboard ticker
+   PICTURE the projected bracket, large, plus the playoff odds bars
+   COLOUR white ground, near-black ink, broadcast red for what matters, grey for the rest
+   TYPE Barlow Condensed for headlines and scores + Inter for body
+   LAYOUT ticker strip, headline across the top, bracket full width beneath; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1011);--ink:light-dark(#121314,#f1f1f2);--soft:light-dark(#5b5f66,#a7abb2);--line:light-dark(#e2e3e6,#2a2c30);--panel:light-dark(#f4f4f5,#18191b);--red:light-dark(#d50a2e,#ff3b55);--redsoft:light-dark(#fde7ea,#3a1219);--bar:light-dark(#b9bcc2,#4a4d53);--strip:#141516}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.ticker{background:var(--strip);color:#fff;border-bottom:4px solid var(--red)}
+.tick-in{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory}
+.tlabel{flex:none;background:var(--red);padding:10px 14px;font:700 15px/1.2 "Barlow Condensed",sans-serif;text-transform:uppercase;display:flex;align-items:center}
+.game{flex:none;scroll-snap-align:start;padding:8px 16px;border-right:1px solid #2c2e31;font-size:13px;line-height:1.45;min-width:190px}
+.game b{font-weight:600}
+.game span{color:#9ea3aa;float:right;margin-left:12px;font-variant-numeric:tabular-nums}
+.game i{display:block;font-style:normal;color:#ff8a9a;font-size:12px}
+</style>
+<div class="ticker"><div class="tick-in" id="ticker"><div class="tlabel">Week 14</div></div></div>
+
+<style>
+.head{padding:clamp(24px,4vw,48px) 0 20px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--red);font:700 16px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin-bottom:10px}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.02;margin:0 0 14px;font-weight:800;text-wrap:balance;max-width:20ch}
+.dek{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:62ch;margin:0 0 18px}
+.by{font-size:14px;color:var(--soft)}
+.by b{color:var(--ink);font-weight:600}
+.nav{display:flex;gap:18px;flex-wrap:wrap;padding:12px 0;font-size:14px;font-weight:600;border-bottom:1px solid var(--line)}
+.nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--red)}
+</style>
+<header class="wrap head">
+  <div class="kicker">Fortniters · Playoff picture</div>
+  <h1>Win and in, bye on the line: every scenario entering Week 14</h1>
+  <p class="dek">Four teams are in. Three spots remain for eight hopefuls. And the No. 1 seed could be settled head-to-head when the Shankers meet Stinky Stinky.</p>
+  <div class="by">By <b>Luka Bajich / Edgar Ponson</b> · Dec. 8, 2026</div>
+</header>
+<nav class="wrap nav"><a href="#bracket">Bracket</a><a href="#odds">Odds</a><a href="#one-seed">No. 1 seed</a><a href="#bubble">The bubble</a><a href="#gotw">Game of the week</a><a href="#basement">Last place</a><a href="#standings">Standings</a></nav>
+
+<style>
+.sec{padding:clamp(28px,4vw,48px) 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.05;margin:0 0 8px;font-weight:700}
+.lead{color:var(--soft);max-width:68ch;margin:0 0 22px}
+.bk{min-width:680px}
+.bk svg{width:100%;height:auto;display:block}
+.bk text{font-family:Inter,sans-serif}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+</style>
+<section class="wrap sec" id="bracket">
+  <h2>Projected bracket: chalk sends the Jerkers to Noogie</h2>
+  <p class="lead">If every team lands at its most likely seed, the Shankers get the bye, the Jerkers draw Noogie Monsters, and The Chosen Won get Team Fart.</p>
+  <div class="scroll"><div class="bk" id="bk"></div></div>
+  <p class="note">Most likely seed per team from Fantasy Football Hub. Assumes the 1 seed gets a bye and top seeds face the lowest remaining seeds.</p>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:12px;align-items:center;padding:7px 0;font-size:15px}
+.row .t{text-align:right;line-height:1.25}
+.row .tr{height:20px;background:var(--panel);border-radius:3px;overflow:hidden}
+.row .f{height:100%;background:var(--bar);border-radius:3px}
+.row.win .f{background:var(--red)}
+.row .v{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.row.win .v{font-weight:700}
+.key{display:flex;gap:18px;font-size:13px;color:var(--soft);margin-bottom:8px;flex-wrap:wrap}
+.key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.6em;font-size:14px}}
+.seedbar{display:flex;height:46px;border-radius:4px;overflow:hidden;margin:8px 0 10px}
+.seedbar div{display:flex;align-items:center;justify-content:center;color:#fff;font:700 17px "Barlow Condensed",sans-serif;white-space:nowrap}
+.seedkey{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;font-size:14px}
+.seedkey span{font-variant-numeric:tabular-nums;font-weight:600}
+</style>
+<section class="wrap sec" id="odds">
+  <div class="two">
+    <div>
+      <h2>Three bubble teams are win-and-in</h2>
+      <p class="lead">Chance to make the playoffs, three spots left.</p>
+      <div class="key"><span><i style="background:var(--red)"></i>Win and in</span><span><i style="background:var(--bar)"></i>Must win and get help</span></div>
+      <div id="odds-rows"></div>
+    </div>
+    <div>
+      <h2>The Shankers are favorites for No. 1</h2>
+      <p class="lead">Chance of finishing as the 1 seed. Only the four clinched teams can get it.</p>
+      <div class="seedbar" id="seedbar"></div>
+      <div class="seedkey" id="seedkey"></div>
+      <p class="note">Odds from Fantasy Football Hub, 10,000 simulations based on this season's scores.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:var(--panel);border-radius:6px;padding:18px 18px 14px;border-top:4px solid var(--bar)}
+.card.hot{border-top-color:var(--red)}
+.card h3{font-size:24px;line-height:1.1;margin:0 0 2px;font-weight:700}
+.card .meta{font-size:13px;color:var(--soft);margin-bottom:10px}
+.card .meta b{color:var(--red)}
+.card p{margin:0 0 8px;font-size:15px}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.card li{margin-bottom:5px}
+.tag{display:inline-block;font:700 13px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;padding:4px 7px;border-radius:3px;background:var(--redsoft);color:var(--red);margin-bottom:8px}
+</style>
+<section class="wrap sec" id="one-seed">
+  <h2>The race for No. 1</h2>
+  <p class="lead">The top seed will finish 10-4, and Shankers vs Stinky guarantees at least one team gets there. If two or more finish 10-4, total points decide it.</p>
+  <div class="cards" id="seed-cards"></div>
+</section>
+
+<section class="wrap sec" id="bubble">
+  <h2>The bubble: three spots, eight teams</h2>
+  <p class="lead">Three teams control their own fate. Everyone else has to win and then watch the scoreboard. Point gaps are season totals entering Week 14.</p>
+  <div class="cards" id="bubble-cards"></div>
+</section>
+
+<style>
+.gotw{background:var(--strip);color:#fff;border-radius:8px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:center;margin-bottom:22px}
+.gotw .tm{text-align:center}
+.gotw .nm{font:800 clamp(24px,3.2vw,38px)/1.05 "Barlow Condensed",sans-serif}
+.gotw .rc{color:#aeb3ba;font-size:14px;margin-top:6px}
+.gotw .vs{font:800 22px "Barlow Condensed",sans-serif;color:#fff;background:var(--red);border-radius:50%;width:52px;height:52px;display:grid;place-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#2c2e31;margin-top:18px;grid-column:1/-1;border-radius:4px;overflow:hidden}
+.stats div{background:#1c1d1f;padding:10px;text-align:center;font-size:13px;color:#aeb3ba}
+.stats b{display:block;color:#fff;font:700 20px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.body{max-width:70ch}
+.body p{margin:0 0 14px}
+@media(max-width:520px){.gotw{grid-template-columns:minmax(0,1fr)}.gotw .vs{margin:0 auto}.stats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap sec" id="gotw">
+  <h2>Game of the week: Jerkers vs The Chosen Won</h2>
+  <p class="lead">No matchup moves the bracket more. It's win-and-in for both sides.</p>
+  <div class="gotw">
+    <div class="tm"><div class="nm">Grandma Joe's Jerkers</div><div class="rc">7-6 · L3 · 1,501.82 PF</div></div>
+    <div class="vs">VS</div>
+    <div class="tm"><div class="nm">The Chosen Won</div><div class="rc">6-7 · W1 · 1,575.12 PF</div></div>
+    <div class="stats">
+      <div><b>96.9%</b>Jerkers playoff odds</div>
+      <div><b>1,625.50</b>Points allowed by Chosen Won, most in league</div>
+      <div><b>58.6%</b>Chosen Won playoff odds</div>
+    </div>
+  </div>
+  <div class="body">
+    <p>The Jerkers have dropped three straight. The Chosen Won have scored more points than anyone in the league but have also allowed the most, which is how the league's best offense ended up under .500.</p>
+    <p>A Jerkers win locks them in at 8-6 and pushes The Chosen Won to the edge, needing 1 Algo to win and both GoldenShower and Gryu to lose. A Chosen Won win puts both teams at 7-7. The Chosen Won would be in on points, and the Jerkers would be left sweating the CHRIStening vs 1 Algo result.</p>
+    <p><b>Also worth watching:</b> the CHRIStening vs 1 Algo 5 Wins. If the CHRIStening win, as many as six teams could finish 7-7, and total points sort out the last spots.</p>
+  </div>
+</section>
+
+<section class="wrap sec" id="basement">
+  <h2>The basement: race for last place</h2>
+  <p class="lead">Only Gaeleb williams (3-10) and We don't BOlieve (4-9) can finish 14th. Both are already out of playoff contention: the best either can do is 5-9, and seventh place will be at least 6-8.</p>
+  <div class="cards">
+    <div class="card hot"><span class="tag">~100% to finish last</span><h3>Gaeleb williams</h3><div class="meta">3-10 · plays Matthew GoldenShower</div><p>Escaping the cellar takes all three: beat GoldenShower, BOlieve loses to Captain Gryu, and Gaeleb makes up a 146.46-point deficit in total points. Both teams would be 4-10, and points would decide it.</p></div>
+    <div class="card"><span class="tag">~0% to finish last</span><h3>We don't BOlieve</h3><div class="meta">4-9 · plays Captain Gryu</div><p>A win over Gryu, or any Gaeleb loss, keeps BOlieve out of last. The only way down is a BOlieve loss plus a Gaeleb win in which Gaeleb outscores BOlieve by 146.47 or more.</p></div>
+  </div>
+</section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:720px}
+th{font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;text-align:left;padding:8px 10px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.cut td{border-bottom:2px dashed var(--red)}
+.x{color:var(--red);font-weight:700}
+.e{color:var(--soft)}
+</style>
+<section class="wrap sec" id="standings">
+  <h2>Standings entering Week 14</h2>
+  <p class="lead">Top seven make the playoffs. The dashed line marks the current cut.</p>
+  <div class="scroll"><table><thead><tr><th class="n">Rk</th><th>Team</th><th>Manager</th><th class="n">W-L</th><th class="n">PF</th><th class="n">PA</th><th>Strk</th><th>Status</th></tr></thead><tbody id="stand"></tbody></table></div>
+  <p class="note">How these scenarios were figured: Week 14 is the final regular-season week and seven teams make the playoffs. Ties are broken by total points for, which matches how ESPN orders every tied group in the standings. "Passes" means finishing with more total points once Week 14 is added. If the league breaks ties by head-to-head record instead, the 7-7 scenarios change.</p>
+</section>
+
+<footer class="wrap" style="padding:24px max(4vw,16px) 40px;font-size:13px;color:var(--soft)">Fortniters fantasy football league · 2026 season · Week 14 preview</footer>
+
+<script>
+{
+const T=[
+['Glum City Shankers','Connor Lydon','9-4',1561.88,1340.20,'W5','Clinched'],
+['Noogie Monsters','Ryan Gogal, Joe Topolosky','9-4',1522.20,1356.08,'W1','Clinched'],
+['Team Fart (dart)','Ian Emro','9-4',1460.76,1287.30,'W4','Clinched'],
+['Stinky Stinky','Ridge Youngbauer','9-4',1448.92,1347.44,'L1','Clinched'],
+['1 Algo 5 Wins','Sam Kodrin','7-6',1504.58,1421.80,'L2','97.5%'],
+["Grandma Joe's Jerkers",'Luka Bajich','7-6',1501.82,1484.62,'L3','96.9%'],
+['The Chosen Won','Logan Gilbert','6-7',1575.12,1625.50,'W1','58.6%'],
+['the CHRIStening','Zach Patrick','6-7',1452.34,1413.92,'L1','20.2%'],
+['Matthew GoldenShower','Nathan Helphenstine','6-7',1440.38,1485.94,'L1','24.1%'],
+['Captain Gryu The Winter Soldier','—','6-7',1381.38,1487.74,'L2','2.8%'],
+['There Is Hope','Ethan Stokes','5-8',1391.26,1467.90,'W2','~0%'],
+['Alec pierced my tit','Jackson Blair','5-8',1238.54,1361.66,'W1','~0%'],
+["We don't BOlieve",'Matt Morrow','4-9',1348.96,1459.40,'W1','Eliminated'],
+['Gaeleb williams','Alex Ward','3-10',1202.50,1491.14,'L1','Eliminated']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f2=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const rec=name=>T.find(r=>r[0]===name)[2];
+
+const G=[['Glum City Shankers','Stinky Stinky','1 seed on the line'],['Alec pierced my tit','Team Fart (dart)','Fart needs it for No. 1'],["Grandma Joe's Jerkers",'The Chosen Won','Win and in, both'],['the CHRIStening','1 Algo 5 Wins','Algo win and in'],['Captain Gryu The Winter Soldier',"We don't BOlieve",'Gryu must win'],['Noogie Monsters','There Is Hope','Noogie chasing No. 1'],['Gaeleb williams','Matthew GoldenShower','GoldenShower must win']];
+document.getElementById('ticker').insertAdjacentHTML('beforeend',G.map(g=>`<div class="game"><b>${esc(g[0])}</b><span>${rec(g[0])}</span><br><b>${esc(g[1])}</b><span>${rec(g[1])}</span><i>${esc(g[2])}</i></div>`).join(''));
+
+const ink='var(--ink)',soft='var(--soft)',line='var(--bar)',red='var(--red)';
+const bx=(x,y,w,a,b,hot,bq)=>`<rect x="${x}" y="${y}" width="${w}" height="58" rx="6" fill="${hot?'var(--redsoft)':'var(--panel)'}" stroke="${hot?red:'var(--line)'}" stroke-width="${hot?2:1}"/><text x="${x+14}" y="${y+24}" font-size="14" font-weight="600" fill="${ink}">${a}</text><text x="${x+14}" y="${y+45}" font-size="14" fill="${bq?soft:ink}" font-weight="${bq?400:600}">${b}</text>`;
+const sd=n=>`<tspan fill="${red}" font-weight="700">${n}</tspan>  `;
+document.getElementById('bk').innerHTML=`<svg viewBox="0 0 760 400" role="img" aria-label="Projected playoff bracket"><g font-size="12" font-weight="700" fill="${soft}"><text x="24" y="28">FIRST ROUND</text><text x="290" y="28">SEMIFINALS</text><text x="556" y="28">CHAMPIONSHIP</text></g><g fill="none" stroke="${line}" stroke-width="1.5"><path d="M234 69H262V149H290"/><path d="M234 149H262"/><path d="M234 249H262V309H290"/><path d="M234 349H262V309"/><path d="M500 149H528V229H556"/><path d="M500 309H528V229"/></g>`+
+bx(24,40,210,sd(1)+'Glum City Shankers','First-round bye',true,true)+
+bx(24,120,210,sd(4)+'Stinky Stinky',sd(5)+'1 Algo 5 Wins')+
+bx(24,220,210,sd(2)+'Noogie Monsters',sd(7)+"Grandma Joe’s Jerkers")+
+bx(24,320,210,sd(3)+'Team Fart (dart)',sd(6)+'The Chosen Won')+
+bx(290,120,210,sd(1)+'Glum City Shankers','Winner of 4 vs 5',false,true)+
+bx(290,280,210,'Winner of 2 vs 7','Winner of 3 vs 6')+
+`<rect x="556" y="200" width="180" height="58" rx="6" fill="var(--strip)"/><text x="646" y="226" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="20" font-weight="800" fill="#fff">FORTNITERS TITLE</text><text x="646" y="246" text-anchor="middle" font-size="12" fill="#aeb3ba">Semifinal winners</text></svg>`;
+
+const O=[['1 Algo 5 Wins',97.51,1],["Grandma Joe's Jerkers",96.86,1],['The Chosen Won',58.6,1],['Matthew GoldenShower',24.06,0],['the CHRIStening',20.22,0],['Captain Gryu The Winter Soldier',2.75,0],['There Is Hope',0,0],['Alec pierced my tit',0,0]];
+document.getElementById('odds-rows').innerHTML=O.map(o=>`<div class="row${o[2]?' win':''}"><div class="t">${esc(o[0])}</div><div class="tr"><div class="f" style="width:${Math.max(o[1],0.6)}%"></div></div><div class="v">${o[1]?o[1].toFixed(1)+'%':'~0%'}</div></div>`).join('');
+
+const S=[['Shankers',56.69,'var(--red)'],['Noogie',27.43,'color-mix(in srgb,var(--red) 62%,#555)'],['Stinky',9.43,'#6b6f76'],['Team Fart',6.45,'#9a9ea5']];
+document.getElementById('seedbar').innerHTML=S.map(s=>`<div style="width:${s[1]}%;background:${s[2]}">${s[1]>8?Math.round(s[1])+'%':''}</div>`).join('');
+document.getElementById('seedkey').innerHTML=S.map(s=>`<div><i style="display:inline-block;width:11px;height:11px;border-radius:2px;background:${s[2]};margin-right:6px"></i>${esc(s[0])} <span>${s[1].toFixed(1)}%</span></div>`).join('');
+
+const card=c=>`<div class="card${c.hot?' hot':''}"><span class="tag">${esc(c.tag)}</span><h3>${esc(c.name)}</h3><div class="meta">${esc(c.meta)}</div>${c.p?`<p>${c.p}</p>`:''}${c.li?`<ul>${c.li.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}</div>`;
+const SC=[
+{hot:1,tag:'56.7% for No. 1',name:'Glum City Shankers',meta:'9-4 · W5 · 1,561.88 PF · plays Stinky Stinky',p:'The hottest team in the league controls its own destiny. Beat Stinky and the 1 seed is theirs unless:',li:['Noogie wins and erases a 39.68-point gap in total points, or','Team Fart wins and erases a 101.12-point gap.']},
+{tag:'27.4% for No. 1',name:'Noogie Monsters',meta:'9-4 · W1 · 1,522.20 PF · plays There Is Hope',p:'Has to beat There Is Hope, then:',li:['If the Shankers win, pass them in points (39.68 behind).','If Stinky wins, hold a 73.28-point edge over Stinky.','Team Fart loses, or Noogie holds its 61.44-point lead over them.']},
+{tag:'9.4% for No. 1',name:'Stinky Stinky',meta:'9-4 · L1 · 1,448.92 PF · plays Glum City Shankers',p:'The only contender that can knock off the favorite head-to-head. Has to beat the Shankers, then:',li:['Noogie loses, or Stinky passes them in points (73.28 behind).','Team Fart loses, or Stinky passes them in points (11.84 behind).']},
+{tag:'6.5% for No. 1',name:'Team Fart (dart)',meta:'9-4 · W4 · 1,460.76 PF · plays Alec pierced my tit',p:'The long shot of the group. Has to beat Alec pierced my tit, then:',li:['If the Shankers win, pass them in points (101.12 behind). If Stinky wins, hold an 11.84-point edge over Stinky.','Noogie loses, or Team Fart passes them in points (61.44 behind).']}];
+document.getElementById('seed-cards').innerHTML=SC.map(card).join('');
+
+const BC=[
+{hot:1,tag:'97.5% · win and in',name:'1 Algo 5 Wins',meta:'7-6 · L2 · plays the CHRIStening',p:'A win clinches at 8-6. With a loss, they are in unless enough 7-7 teams pass them in points: two if the Jerkers win, three if The Chosen Won wins.',li:['Threats: the CHRIStening (52.24 behind), GoldenShower if he wins (64.20 behind), Gryu if he wins (123.20 behind).']},
+{hot:1,tag:'96.9% · win and in',name:"Grandma Joe's Jerkers",meta:'7-6 · L3 · plays The Chosen Won',p:'Three straight losses turned a comfortable spot into a nervy one. Beat The Chosen Won and they are in. With a loss:',li:['If 1 Algo wins: in as long as they stay ahead of GoldenShower (61.44 ahead) and Gryu (120.44 ahead) in points, whichever of them wins.','If the CHRIStening wins: at most one of 1 Algo (2.76 ahead), the CHRIStening (49.48 behind), and GoldenShower or Gryu if they win can finish with more points.']},
+{hot:1,tag:'58.6% · win and in',name:'The Chosen Won',meta:'6-7 · W1 · plays the Jerkers',p:'The top scorer in the league at 1,575.12 points. A win gets them in, since they would lead every 7-7 team in points by 70 or more.',li:['With a loss: need 1 Algo to win and both GoldenShower and Gryu to lose. Seventh then goes to a 6-8 team, and they have the most points of any of them.']},
+{tag:'24.1% · needs help',name:'Matthew GoldenShower',meta:'6-7 · L1 · plays Gaeleb williams',p:'Has to win.',li:['Dream scenario: the Jerkers and 1 Algo both win. He is then in unless Gryu also wins and makes up a 59.00-point deficit.','Otherwise: pass someone in the 7-7 logjam in points: the CHRIStening (11.96 ahead), the Jerkers (61.44 ahead) or 1 Algo (64.20 ahead).']},
+{tag:'20.2% · needs help',name:'the CHRIStening',meta:'6-7 · L1 · plays 1 Algo 5 Wins',p:'Has to beat 1 Algo.',li:['If the Jerkers win: a top-two points finish among the 7-7 teams. Beating 1 Algo by 52.25+ does it; otherwise stay ahead of GoldenShower (leads by 11.96) and Gryu (leads by 70.96).','If The Chosen Won win: a top-three points finish among as many as six 7-7 teams.','A loss all but ends it: they would need to pass The Chosen Won by 122.78 points.']},
+{tag:'2.8% · needs a lot',name:'Captain Gryu The Winter Soldier',meta:"6-7 · L2 · plays We don't BOlieve",p:'Has to win.',li:['Cleanest path: the Jerkers and 1 Algo win and GoldenShower loses, leaving Gryu alone at 7-7.','Otherwise Gryu has the fewest points of any 7-7 team and must pass GoldenShower by 59.00+.']},
+{tag:'~0% · miracle',name:'There Is Hope',meta:'5-8 · W2 · plays Noogie Monsters',p:'The name says it all.',li:['Beat Noogie; the Jerkers and 1 Algo win; GoldenShower and Gryu lose.','Then finish ahead of The Chosen Won (183.86 behind), the CHRIStening (61.08 behind) and GoldenShower (49.12 behind) in points.']},
+{tag:'0% · eliminated in practice',name:'Alec pierced my tit',meta:'5-8 · W1 · plays Team Fart (dart)',p:'Same path as There Is Hope, but 336.58 points behind The Chosen Won. ESPN has already marked this team eliminated.'}];
+document.getElementById('bubble-cards').innerHTML=BC.map(card).join('');
+
+document.getElementById('stand').innerHTML=T.map((r,i)=>`<tr${i===6?' class="cut"':''}><td class="n">${i+1}</td><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="n">${r[2]}</td><td class="n">${f2(r[3])}</td><td class="n">${f2(r[4])}</td><td>${r[5]}</td><td class="${r[6]==='Clinched'?'x':r[6]==='Eliminated'?'e':''}">${r[6]==='Clinched'||r[6]==='Eliminated'?r[6]:r[6]+' odds'}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
