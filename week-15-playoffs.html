@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortniters Playoff Predictor: Week 15</title>
+<meta name="description" content="Fortniters playoff preview: title odds, a matchup predictor built on every team's best lineup, Week 15 games, and key players and keys to winning for each team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Matches index.html (Week 14 preview): same colours, type and section rhythm. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1011);--ink:light-dark(#121314,#f1f1f2);--soft:light-dark(#5b5f66,#a7abb2);--line:light-dark(#e2e3e6,#2a2c30);--panel:light-dark(#f4f4f5,#18191b);--red:light-dark(#d50a2e,#ff3b55);--redsoft:light-dark(#fde7ea,#3a1219);--bar:light-dark(#b9bcc2,#4a4d53);--strip:#141516}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.scroll{overflow-x:auto;position:relative}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ticker{background:var(--strip);color:#fff;border-bottom:4px solid #d50a2e}
+.tick-in{display:flex;overflow-x:auto}
+.tlabel{flex:none;background:#d50a2e;padding:10px 14px;font:700 15px/1.2 "Barlow Condensed",sans-serif;text-transform:uppercase;display:flex;align-items:center}
+.game{flex:none;padding:8px 16px;border-right:1px solid #2c2e31;font-size:13px;line-height:1.45;min-width:210px}
+.game b{font-weight:600}.game span{color:#b4b9c0;float:right;margin-left:12px;font-variant-numeric:tabular-nums}
+.game i{display:block;font-style:normal;color:#ff8a9a;font-size:12px}
+.head{padding-top:clamp(24px,4vw,48px);padding-bottom:20px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--red);font:700 16px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin-bottom:10px}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.02;margin:0 0 14px;font-weight:800;text-wrap:balance;max-width:22ch}
+.dek{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:64ch;margin:0 0 18px}
+.by{font-size:14px;color:var(--soft)}.by b{color:var(--ink);font-weight:600}
+.nav{display:flex;gap:8px 18px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;font-size:14px;font-weight:600;border-bottom:1px solid var(--line)}
+.nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}.nav a:hover{border-color:var(--red)}
+.sec{padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.05;margin:0 0 8px;font-weight:700}
+.lead{color:var(--soft);max-width:68ch;margin:0 0 22px}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0;max-width:80ch}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;text-align:left;padding:8px 10px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line)}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.odds{min-width:620px}.odds td:last-child{width:38%}
+.tr{height:20px;background:var(--panel);border-radius:3px;overflow:hidden}.f{height:100%;background:var(--bar)}
+.top .f{background:var(--red)}.top td{font-weight:700}
+.bk{min-width:700px}.bk svg{width:100%;height:auto;display:block}.bk text{font-family:Inter,sans-serif}
+.tool{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;padding:16px;background:var(--panel);align-items:end}
+.ctl label{font-size:13px;font-weight:600;display:block}
+.ctl select{width:100%;margin-top:4px;padding:10px;border:1px solid var(--bar);border-radius:5px;background:var(--bg);font-weight:600;font-size:16px}
+.wk{display:flex}.wk button{border:1px solid var(--bar);background:var(--bg);padding:10px 13px;cursor:pointer;font-weight:600}
+.wk button+button{border-left:0}.wk button:first-child{border-radius:5px 0 0 5px}.wk button:last-child{border-radius:0 5px 5px 0}
+.wk button[aria-pressed=true]{background:var(--strip);color:#fff}
+.res{background:var(--strip);color:#fff;padding:22px 18px;display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}
+.res .r{text-align:right}.res .nm{font:700 clamp(18px,2.4vw,26px)/1.1 "Barlow Condensed",sans-serif}
+.res .pc{font:800 clamp(40px,7vw,68px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.res .pt{color:#b4b9c0;font-size:14px}
+.split{grid-column:1/-1;height:10px;border-radius:5px;overflow:hidden;background:#5a5e65;margin-top:8px}.split div{height:100%;background:#e8213f}
+.lu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.lu>div{padding:14px 16px}.lu>div+div{border-left:1px solid var(--line)}
+.pl{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:8px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 4px;text-align:left;font-size:14px;line-height:1.35;cursor:pointer;min-height:44px;align-items:center}
+.pl:hover{background:var(--redsoft)}.pl:disabled{cursor:default;background:none}
+.pl .s{color:var(--soft);font-weight:700;font-size:12px}.pl small{color:var(--soft);display:block;font-size:12px}.pl .v{font-weight:600;font-variant-numeric:tabular-nums}
+.pl.win .v{color:var(--red)}
+.q{color:var(--red);font-weight:700;font-size:12px}
+.outs{padding:12px 16px;border-top:1px solid var(--line);font-size:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.outs button{border:1px solid var(--red);color:var(--red);background:none;border-radius:4px;padding:6px 10px;cursor:pointer;font-weight:600;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:var(--panel);border-radius:6px;padding:18px;border-top:4px solid var(--bar)}.card.hot{border-top-color:var(--red)}
+.card h3{font-size:25px;line-height:1.1;margin:0 0 2px}.meta{font-size:13px;color:var(--soft);margin-bottom:10px}
+.card p{margin:0 0 10px;font-size:15px}.card h4{font-size:14px;margin:14px 0 4px}
+.card ul{margin:0;padding-left:18px;font-size:15px}.card li{margin-bottom:6px}
+.tag{display:inline-block;font:700 14px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;padding:4px 7px;border-radius:3px;background:var(--redsoft);color:var(--red);margin-bottom:8px}
+.kp{width:100%;font-size:14px}.kp td{padding:5px 0}.kp .n{padding-left:10px}.kp th{font:600 12px Inter,sans-serif;text-transform:none;color:var(--soft);padding:0 0 4px;border-bottom:1px solid var(--line)}
+.kp th.n{padding-left:10px}
+.sub{margin-top:36px}
+@media(max-width:640px){.ctl{grid-template-columns:minmax(0,1fr)}.wk button{flex:1}.lu>div{padding:10px 8px}.pl{grid-template-columns:minmax(0,1fr) auto}.pl .s{grid-column:1/-1;margin-bottom:-6px}}
+</style>
+</head>
+<body>
+<div class="ticker"><div class="tick-in" id="ticker"><div class="tlabel">Week 15</div></div></div>
+<header class="wrap head">
+  <div class="kicker">Fortniters · Playoffs, round one</div>
+  <h1>The Shankers are title favorites. The 5 seed is the team to fear.</h1>
+  <p class="dek">Seven teams left, three weeks to go. We put every roster's best possible lineup through the bracket. Glum City comes out on top, but Who Stole The Breeceka project higher than the Shankers in Week 16, when the two could meet.</p>
+  <div class="by">By <b>Luka Bajich / Edgar Ponson</b> · Dec. 16, 2026</div>
+</header>
+<nav class="wrap nav"><a href="#odds">Title odds</a><a href="#predictor">Matchup predictor</a><a href="#week15">Week 15</a><a href="#keys">Keys to winning it all</a><a href="#rest">Consolation teams</a><a href="#how">How it works</a><a href="index.html">Week 14 preview</a></nav>
+
+<section class="wrap sec" id="odds">
+  <h2>Title odds: the bye is worth a lot</h2>
+  <p class="lead">The Shankers need two wins, everyone else needs three. Each column is the chance of getting that far.</p>
+  <div class="scroll"><table class="odds"><thead><tr><th class="n">Seed</th><th>Team</th><th class="n">Win Wk 15</th><th class="n">Make final</th><th class="n">Win title</th><th><span style="position:absolute;clip-path:inset(50%)">Title odds bar</span></th></tr></thead><tbody id="oddsb"></tbody></table></div>
+  <p class="note" id="oddsnote" aria-live="polite"></p>
+  <div class="sub"><h2>The bracket</h2><p class="lead">Percentages are the chance of winning that first-round game. ESPN has reseeding turned off, so the path is fixed: the 1 seed gets the 4 vs 5 winner.</p><div class="scroll"><div class="bk" id="bk"></div></div></div>
+</section>
+
+<section class="wrap sec" id="predictor">
+  <h2>Matchup predictor</h2>
+  <p class="lead">Pick any two teams and a week. Each side gets its best lineup. Tap a player to rule him out: the next best man slides in, and the title odds above update too.</p>
+  <div class="tool">
+    <div class="ctl"><label>Team A<select id="ta"></select></label><div class="wk" id="wk" role="group" aria-label="Week"><button data-w="0">Wk 15</button><button data-w="1">Wk 16</button><button data-w="2">Wk 17</button></div><label>Team B<select id="tb"></select></label></div>
+    <div class="res" id="res" aria-live="polite"></div>
+    <div class="lu"><div id="la"></div><div id="lb"></div></div>
+    <div class="outs" id="outs"></div>
+  </div>
+  <p class="note">Q is questionable, D is doubtful. Red points mark the better player at that spot.</p>
+</section>
+
+<section class="wrap sec" id="week15">
+  <h2>This week's playoff games</h2>
+  <p class="lead">Odds assume both teams start their best lineup.</p>
+  <div class="cards" id="games"></div>
+</section>
+
+<section class="wrap sec" id="keys">
+  <h2>Keys to winning it all</h2>
+  <p class="lead">Key players and what has to go right for each of the seven teams still alive.</p>
+  <div class="cards" id="keycards"></div>
+</section>
+
+<section class="wrap sec" id="rest">
+  <h2>Key players in the consolation ladder</h2>
+  <p class="lead">No title on the line, just pride.</p>
+  <div class="cards" id="restcards"></div>
+</section>
+
+<section class="wrap sec" id="how" style="border:0">
+  <h2>How the predictor works</h2>
+  <p class="lead" style="margin:0">Rosters and weekly projections come from ESPN, pulled Wednesday, Dec. 16. The best lineup is the highest-projected QB, 2 RB, 2 WR, TE, flex, K and D/ST on the roster. The gap between two lineups becomes a win chance using how much teams in this league bounce around their own average: about 24 points a week across all 14 weeks. Players on injured reserve count only in weeks ESPN projects them to play, and not at all in Week 15. A team with no defense gets 6.0 points for a waiver pickup. Projections for Weeks 16 and 17 will move with injuries and waivers.</p>
+</section>
+<script>
+{
+const P=[
+[1,"Anthony Richardson Sr.","QB","IND","",19.9,16.1,13.7,9.0,"@TEN","CIN","@CLE"],
+[1,"Trevor Lawrence","QB","JAX","Q",16.4,20.9,17.3,17.0,"@HOU","@DAL","WSH"],
+[1,"Tyler Shough","QB","NO","O",0.0,0.0,16.9,16.6,"@TB","ARI","@ATL"],
+[1,"Bijan Robinson","RB","ATL","",19.4,21.0,23.3,19.5,"@WSH","TB","NO"],
+[1,"Breece Hall","RB","NYJ","",13.8,13.3,11.8,12.4,"@ARI","NE","MIN"],
+[1,"Sean Tucker","RB","TB","",14.2,3.5,2.7,2.2,"NO","@ATL","LAR"],
+[1,"Samaje Perine","RB","CIN","",8.7,8.4,8.5,6.7,"@CAR","@IND","BAL"],
+[1,"Christian Watson","WR","GB","",16.6,15.4,15.7,18.2,"MIA","@CHI","HOU"],
+[1,"DeVonta Smith","WR","PHI","",14.1,15.1,15.0,17.1,"SEA","HOU","@SF"],
+[1,"DJ Moore","WR","BUF","",13.0,12.5,13.4,12.1,"CHI","@DEN","@MIA"],
+[1,"KC Concepcion","WR","CLE","",12.1,12.2,11.9,11.2,"@NYG","@BAL","IND"],
+[1,"Harrison Wallace III","WR","ARI","",9.3,8.8,9.5,7.8,"NYJ","@NO","LV"],
+[1,"Marvin Harrison Jr.","WR","HOU","",9.0,9.8,9.6,7.1,"JAX","@PHI","@GB"],
+[1,"Isaiah Likely","TE","NYG","",12.5,13.4,15.1,15.6,"CLE","@DET","@DAL"],
+[1,"Will Reichard","K","MIN","",10.2,10.2,10.0,9.8,"DET","WSH","@NYJ"],
+[1,"Lions D/ST","D/ST","DET","",6.2,8.1,5.2,5.8,"@MIN","NYG","@CHI"],
+[3,"Jayden Daniels","QB","WSH","",18.9,14.0,14.0,15.9,"ATL","@MIN","@JAX"],
+[3,"Spencer Rattler","QB","NO","",14.3,18.4,0.0,8.8,"@TB","ARI","@ATL"],
+[3,"Tony Pollard","RB","TEN","",19.9,21.4,16.1,15.5,"IND","@LV","PIT"],
+[3,"Jonah Coleman","RB","DEN","",18.3,15.2,15.2,15.6,"@LV","BUF","@NE"],
+[3,"Jawhar Jordan","RB","HOU","",7.4,8.8,8.7,9.3,"JAX","@PHI","@GB"],
+[3,"Jaxon Smith-Njigba","WR","SEA","",21.1,19.8,22.1,25.9,"@PHI","LAR","@CAR"],
+[3,"Zay Flowers","WR","BAL","",14.0,14.4,15.0,16.3,"@PIT","CLE","@CIN"],
+[3,"Quentin Johnston","WR","LAC","",8.1,8.4,7.5,6.8,"SF","@MIA","KC"],
+[3,"Mack Hollins","WR","NE","",7.8,9.3,8.2,9.2,"@KC","@NYJ","DEN"],
+[3,"Devaughn Vele","WR","NO","",7.8,8.4,8.7,10.6,"@TB","ARI","@ATL"],
+[3,"Elic Ayomanor","WR","TEN","",7.5,8.0,6.9,6.8,"IND","@LV","PIT"],
+[3,"Kyle Pitts Sr.","TE","ATL","",7.9,8.0,8.6,7.5,"@WSH","TB","NO"],
+[3,"Pat Freiermuth","TE","PIT","",7.6,7.9,8.3,9.4,"BAL","CAR","@TEN"],
+[3,"Cairo Santos","K","CHI","",9.4,10.3,10.1,9.1,"@BUF","GB","DET"],
+[3,"Vikings D/ST","D/ST","MIN","",5.3,7.2,6.5,11.1,"DET","WSH","@NYJ"],
+[6,"Shedeur Sanders","QB","CLE","",16.4,16.5,16.4,8.6,"@NYG","@BAL","IND"],
+[6,"C.J. Stroud","QB","HOU","",15.3,19.0,17.9,19.6,"JAX","@PHI","@GB"],
+[6,"Ashton Jeanty","RB","LV","",15.1,18.6,17.2,15.7,"DEN","TEN","@ARI"],
+[6,"RJ Harvey","RB","DEN","",12.1,11.1,11.2,12.5,"@LV","BUF","@NE"],
+[6,"Jeremiyah Love","RB","ARI","IR",0.0,12.2,13.9,8.9,"NYJ","@NO","LV"],
+[6,"CeeDee Lamb","WR","DAL","Q",20.4,21.0,22.3,22.6,"@LAR","JAX","NYG"],
+[6,"Tee Higgins","WR","CIN","",15.0,14.2,14.8,17.4,"@CAR","@IND","BAL"],
+[6,"Emeka Egbuka","WR","TB","",11.9,11.5,10.4,11.1,"NO","@ATL","LAR"],
+[6,"Kalif Raymond","WR","CHI","",8.2,8.6,7.5,7.4,"@BUF","GB","DET"],
+[6,"Cade Otton","TE","TB","",9.2,9.0,8.2,6.8,"NO","@ATL","LAR"],
+[6,"Dallas Goedert","TE","PHI","Q",6.9,7.4,7.4,9.0,"SEA","HOU","@SF"],
+[6,"Brenton Strange","TE","JAX","",6.7,7.8,6.8,8.0,"@HOU","@DAL","WSH"],
+[6,"Ka'imi Fairbairn","K","HOU","",10.3,10.9,10.7,10.8,"JAX","@PHI","@GB"],
+[6,"Tyler Bass","K","BUF","",9.5,8.8,9.6,10.5,"CHI","@DEN","@MIA"],
+[6,"Chiefs D/ST","D/ST","KC","",8.6,3.7,9.1,7.2,"NE","SF","@LAC"],
+[6,"Buccaneers D/ST","D/ST","TB","",8.1,6.4,5.9,8.5,"NO","@ATL","LAR"],
+[7,"Brock Purdy","QB","SF","",23.0,19.1,23.8,22.8,"@LAC","@KC","PHI"],
+[7,"Baker Mayfield","QB","TB","",18.0,16.8,13.2,13.2,"NO","@ATL","LAR"],
+[7,"Chuba Hubbard","RB","CAR","",21.9,18.2,17.7,23.3,"CIN","@PIT","SEA"],
+[7,"Zach Charbonnet","RB","SEA","",19.8,16.6,20.3,13.1,"@PHI","LAR","@CAR"],
+[7,"Quinshon Judkins","RB","CLE","Q",14.1,13.1,14.4,11.6,"@NYG","@BAL","IND"],
+[7,"Kyle Monangai","RB","CHI","",9.6,11.1,9.9,12.6,"@BUF","GB","DET"],
+[7,"Amon-Ra St. Brown","WR","DET","",17.6,19.1,18.3,19.8,"@MIN","NYG","@CHI"],
+[7,"Nico Collins","WR","HOU","",12.3,13.2,13.0,15.2,"JAX","@PHI","@GB"],
+[7,"Rome Odunze","WR","CHI","",12.8,13.2,13.1,12.6,"@BUF","GB","DET"],
+[7,"Jalen Coker","WR","CAR","",12.7,11.8,11.8,11.8,"CIN","@PIT","SEA"],
+[7,"Jakobi Meyers","WR","JAX","",10.3,12.0,10.5,11.4,"@HOU","@DAL","WSH"],
+[7,"Tyler Warren","TE","IND","",10.2,8.9,8.3,9.9,"@TEN","CIN","@CLE"],
+[7,"Greg Dulcich","TE","MIA","",6.9,7.1,6.7,6.6,"@GB","LAC","BUF"],
+[7,"Cam Little","K","JAX","",10.2,11.3,10.9,10.6,"@HOU","@DAL","WSH"],
+[7,"Browns D/ST","D/ST","CLE","",7.7,7.3,6.9,6.7,"@NYG","@BAL","IND"],
+[7,"Packers D/ST","D/ST","GB","",7.2,3.9,5.2,6.6,"MIA","@CHI","HOU"],
+[8,"Cam Ward","QB","TEN","",18.1,20.7,15.1,16.5,"IND","@LV","PIT"],
+[8,"Caleb Williams","QB","CHI","",16.8,18.6,17.9,18.8,"@BUF","GB","DET"],
+[8,"Omarion Hampton","RB","LAC","",11.0,12.7,10.6,10.3,"SF","@MIA","KC"],
+[8,"Jordan Mason","RB","MIN","",9.0,9.0,9.8,8.2,"DET","WSH","@NYJ"],
+[8,"Jonathon Brooks","RB","CAR","",5.8,4.9,4.8,6.8,"CIN","@PIT","SEA"],
+[8,"Carnell Tate","WR","TEN","",16.8,18.0,15.7,15.2,"IND","@LV","PIT"],
+[8,"Stefon Diggs","WR","WSH","",11.1,9.1,9.3,12.3,"ATL","@MIN","@JAX"],
+[8,"DeMario Douglas","WR","NE","",7.3,8.7,7.7,9.4,"@KC","@NYJ","DEN"],
+[8,"Darius Cooper","WR","PHI","Q",7.3,7.9,7.8,6.3,"SEA","HOU","@SF"],
+[8,"Brian Thomas Jr.","WR","JAX","",4.7,5.5,4.8,4.0,"@HOU","@DAL","WSH"],
+[8,"Travis Kelce","TE","KC","",11.6,11.5,11.8,13.1,"NE","SF","@LAC"],
+[8,"Justin Tucker","K","KC","",9.6,9.2,9.4,9.0,"NE","SF","@LAC"],
+[8,"Brandon Aubrey","K","DAL","",9.0,9.6,10.5,8.8,"@LAR","JAX","NYG"],
+[8,"Bills D/ST","D/ST","BUF","",5.5,5.4,7.4,5.2,"CHI","@DEN","@MIA"],
+[8,"Panthers D/ST","D/ST","CAR","",3.9,4.8,4.7,4.1,"CIN","@PIT","SEA"],
+[10,"Joe Burrow","QB","CIN","",21.9,20.0,21.9,22.8,"@CAR","@IND","BAL"],
+[10,"Christian McCaffrey","RB","SF","",21.4,18.5,22.3,21.9,"@LAC","@KC","PHI"],
+[10,"Dylan Sampson","RB","CLE","",8.8,8.7,8.8,8.9,"@NYG","@BAL","IND"],
+[10,"Tyrone Tracy Jr.","RB","NYG","",6.6,6.5,8.1,4.3,"CLE","@DET","@DAL"],
+[10,"Chris Olave","WR","NO","",14.7,15.8,16.3,16.6,"@TB","ARI","@ATL"],
+[10,"Luther Burden III","WR","CHI","",12.3,12.8,12.7,13.1,"@BUF","GB","DET"],
+[10,"Chris Godwin Jr.","WR","TB","Q",8.8,8.6,7.7,6.4,"NO","@ATL","LAR"],
+[10,"Tank Dell","WR","HOU","",6.3,6.9,6.8,8.5,"JAX","@PHI","@GB"],
+[10,"Michael Mayer","TE","LV","",6.0,7.5,6.8,8.5,"DEN","TEN","@ARI"],
+[10,"Evan McPherson","K","CIN","",8.8,8.2,9.0,9.5,"@CAR","@IND","BAL"],
+[10,"Steelers D/ST","D/ST","PIT","",7.7,7.3,6.5,8.8,"BAL","CAR","@TEN"],
+[11,"Bryce Young","QB","CAR","",17.0,14.5,14.4,18.4,"CIN","@PIT","SEA"],
+[11,"Kirk Cousins","QB","MIN","",14.4,14.1,15.0,16.5,"DET","WSH","@NYJ"],
+[11,"Blake Corum","RB","LAR","",19.5,12.3,15.2,13.0,"DAL","@SEA","@TB"],
+[11,"Jaylen Warren","RB","PIT","",15.5,16.9,17.3,14.0,"BAL","CAR","@TEN"],
+[11,"D'Andre Swift","RB","CHI","",14.2,16.0,14.6,16.5,"@BUF","GB","DET"],
+[11,"Justice Hill","RB","BAL","",8.1,8.7,9.0,8.8,"@PIT","CLE","@CIN"],
+[11,"Drake London","WR","ATL","",15.2,15.3,16.6,15.7,"@WSH","TB","NO"],
+[11,"George Pickens","WR","DAL","",14.0,14.4,15.4,15.7,"@LAR","JAX","NYG"],
+[11,"Xavier Hutchinson","WR","HOU","",8.2,8.9,8.8,9.0,"JAX","@PHI","@GB"],
+[11,"Xavier Worthy","WR","KC","",5.3,5.2,5.4,6.7,"NE","SF","@LAC"],
+[11,"Darren Waller","TE","CAR","Q",7.1,6.6,6.6,8.6,"CIN","@PIT","SEA"],
+[11,"Mike Gesicki","TE","CIN","",6.9,6.5,6.8,8.1,"@CAR","@IND","BAL"],
+[11,"Colston Loveland","TE","CHI","O",0.0,0.0,9.8,8.6,"@BUF","GB","DET"],
+[11,"Jason Myers","K","SEA","",8.8,8.1,8.9,8.0,"@PHI","LAR","@CAR"],
+[11,"Texans D/ST","D/ST","HOU","",5.0,9.1,4.8,5.7,"JAX","@PHI","@GB"],
+[12,"Justin Herbert","QB","LAC","",14.2,16.1,12.8,13.1,"SF","@MIA","KC"],
+[12,"J.J. McCarthy","QB","NYG","",14.1,14.8,19.0,11.6,"CLE","@DET","@DAL"],
+[12,"Bucky Irving","RB","TB","Q",0.0,21.3,17.2,18.3,"NO","@ATL","LAR"],
+[12,"Woody Marks","RB","HOU","",9.1,10.7,10.6,8.6,"JAX","@PHI","@GB"],
+[12,"J.K. Dobbins","RB","JAX","",4.8,6.0,4.9,6.7,"@HOU","@DAL","WSH"],
+[12,"Mike Evans","WR","SF","Q",14.4,13.1,14.3,13.0,"@LAC","@KC","PHI"],
+[12,"Malik Nabers","WR","NYG","",13.7,14.8,16.7,14.3,"CLE","@DET","@DAL"],
+[12,"Jordan Addison","WR","MIN","",9.1,8.9,9.3,7.8,"DET","WSH","@NYJ"],
+[12,"Jordyn Tyson","WR","NO","",8.2,9.0,9.2,8.4,"@TB","ARI","@ATL"],
+[12,"Trey McBride","TE","ARI","",15.2,14.9,15.6,16.8,"NYJ","@NO","LV"],
+[12,"Colby Parkinson","TE","LAR","",8.2,6.7,6.4,5.1,"DAL","@SEA","@TB"],
+[12,"Jason Sanders","K","NYJ","",13.2,13.0,12.3,10.8,"@ARI","NE","MIN"],
+[12,"Broncos D/ST","D/ST","DEN","",7.9,4.7,8.5,6.8,"@LV","BUF","@NE"],
+[13,"Bo Nix","QB","DEN","",18.9,15.4,15.7,14.1,"@LV","BUF","@NE"],
+[13,"Jonathan Taylor","RB","IND","",19.6,17.3,15.4,17.6,"@TEN","CIN","@CLE"],
+[13,"Kyren Williams","RB","LAR","",14.3,9.6,11.4,14.4,"DAL","@SEA","@TB"],
+[13,"Travis Etienne Jr.","RB","NO","",12.7,15.2,14.6,10.6,"@TB","ARI","@ATL"],
+[13,"Emanuel Wilson","RB","SEA","",7.6,6.5,7.8,9.3,"@PHI","LAR","@CAR"],
+[13,"Parker Washington","WR","JAX","Q",14.7,17.0,15.1,15.6,"@HOU","@DAL","WSH"],
+[13,"Tetairoa McMillan","WR","CAR","",14.6,13.6,13.6,15.7,"CIN","@PIT","SEA"],
+[13,"Pat Bryant","WR","DEN","",11.7,10.7,10.8,12.4,"@LV","BUF","@NE"],
+[13,"Caleb Douglas","WR","MIA","Q",10.9,11.3,10.7,10.7,"@GB","LAC","BUF"],
+[13,"Omar Cooper Jr.","WR","NYJ","",8.8,8.5,7.7,9.6,"@ARI","NE","MIN"],
+[13,"T.J. Hockenson","TE","MIN","",11.7,11.4,11.9,11.3,"DET","WSH","@NYJ"],
+[13,"Jake Bates","K","DET","",8.6,10.1,9.0,9.1,"@MIN","NYG","@CHI"],
+[13,"Ravens D/ST","D/ST","BAL","",5.6,6.3,4.0,5.2,"@PIT","CLE","@CIN"],
+[14,"Josh Allen","QB","BUF","",21.5,19.2,22.6,22.7,"CHI","@DEN","@MIA"],
+[14,"Dak Prescott","QB","DAL","",16.6,18.0,21.4,20.9,"@LAR","JAX","NYG"],
+[14,"James Cook III","RB","BUF","",17.8,15.8,17.8,19.1,"CHI","@DEN","@MIA"],
+[14,"Rhamondre Stevenson","RB","NE","",13.5,16.9,15.0,13.9,"@KC","@NYJ","DEN"],
+[14,"Tyler Allgeier","RB","ARI","",9.7,7.8,9.1,10.2,"NYJ","@NO","LV"],
+[14,"Saquon Barkley","RB","PHI","",8.3,11.0,9.0,9.3,"SEA","HOU","@SF"],
+[14,"Matthew Golden","WR","GB","",18.0,16.7,17.0,17.8,"MIA","@CHI","HOU"],
+[14,"Deebo Samuel Sr.","WR","SF","Q",14.3,12.9,14.4,13.9,"@LAC","@KC","PHI"],
+[14,"Garrett Wilson","WR","NYJ","",13.3,12.8,11.5,13.1,"@ARI","NE","MIN"],
+[14,"Courtland Sutton","WR","DEN","",8.2,7.3,7.4,5.4,"@LV","BUF","@NE"],
+[14,"Sam LaPorta","TE","DET","",9.6,10.3,9.9,10.0,"@MIN","NYG","@CHI"],
+[14,"AJ Barner","TE","SEA","",8.2,7.4,8.6,7.1,"@PHI","LAR","@CAR"],
+[14,"Chase McLaughlin","K","TB","",8.4,7.9,7.2,8.8,"NO","@ATL","LAR"],
+[14,"49ers D/ST","D/ST","SF","",9.1,5.0,9.8,9.1,"@LAC","@KC","PHI"],
+[15,"Fernando Mendoza","QB","LV","",14.4,21.1,18.8,8.8,"DEN","TEN","@ARI"],
+[15,"Joe Milton III","QB","PHI","",10.8,14.0,12.1,12.4,"SEA","HOU","@SF"],
+[15,"Kenneth Walker III","RB","KC","",22.6,19.8,22.2,22.6,"NE","SF","@LAC"],
+[15,"Ollie Gordon II","RB","MIA","D",13.6,14.0,13.0,10.6,"@GB","LAC","BUF"],
+[15,"Aaron Jones Sr.","RB","MIN","",10.4,10.3,11.1,11.3,"DET","WSH","@NYJ"],
+[15,"Rico Dowdle","RB","PIT","",7.8,8.5,8.7,6.9,"BAL","CAR","@TEN"],
+[15,"Jaylen Wright","RB","MIA","",4.2,4.3,4.0,2.4,"@GB","LAC","BUF"],
+[15,"Justin Jefferson","WR","MIN","",20.3,19.8,20.6,16.4,"DET","WSH","@NYJ"],
+[15,"Davante Adams","WR","LAR","IR",0.0,0.0,12.5,17.0,"DAL","@SEA","@TB"],
+[15,"Konata Mumpfield","WR","LAR","",10.7,8.4,6.5,5.5,"DAL","@SEA","@TB"],
+[15,"Tre Tucker","WR","LV","",7.3,9.4,8.5,10.9,"DEN","TEN","@ARI"],
+[15,"Makai Lemon","WR","PHI","",7.1,7.8,7.8,8.1,"SEA","HOU","@SF"],
+[15,"Germie Bernard","WR","PIT","",6.9,7.1,7.6,7.0,"BAL","CAR","@TEN"],
+[15,"Harold Fannin Jr.","TE","CLE","",11.7,11.9,11.5,12.1,"@NYG","@BAL","IND"],
+[15,"Jake Elliott","K","PHI","",4.8,5.4,4.8,6.3,"SEA","HOU","@SF"],
+[15,"Raiders D/ST","D/ST","LV","",3.6,3.0,5.9,4.4,"DEN","TEN","@ARI"],
+[16,"Patrick Mahomes","QB","KC","Q",18.2,16.4,18.2,18.2,"NE","SF","@LAC"],
+[16,"Jahmyr Gibbs","RB","DET","Q",22.2,27.0,24.1,29.4,"@MIN","NYG","@CHI"],
+[16,"Josh Jacobs","RB","GB","",17.7,16.1,16.7,14.5,"MIA","@CHI","HOU"],
+[16,"Derrick Henry","RB","BAL","",13.4,15.9,16.2,15.3,"@PIT","CLE","@CIN"],
+[16,"Braelon Allen","RB","NYJ","",11.0,10.5,9.1,10.5,"@ARI","NE","MIN"],
+[16,"Jameson Williams","WR","DET","",12.3,13.5,12.8,14.1,"@MIN","NYG","@CHI"],
+[16,"DK Metcalf","WR","PIT","",11.4,11.8,12.5,9.9,"BAL","CAR","@TEN"],
+[16,"Josh Downs","WR","KC","",9.7,9.6,9.9,8.8,"NE","SF","@LAC"],
+[16,"Romeo Doubs","WR","NE","",9.4,11.1,9.9,8.9,"@KC","@NYJ","DEN"],
+[16,"Ted Hurst III","WR","TB","",9.2,9.0,8.1,7.3,"NO","@ATL","LAR"],
+[16,"Chig Okonkwo","TE","WSH","",9.2,7.9,8.2,6.9,"ATL","@MIN","@JAX"],
+[16,"Hunter Henry","TE","NE","",7.0,8.1,7.2,8.6,"@KC","@NYJ","DEN"],
+[16,"Drew Stevens","K","WSH","",10.8,9.3,9.3,9.7,"ATL","@MIN","@JAX"],
+[17,"Jared Goff","QB","DET","",15.0,18.8,16.6,18.9,"@MIN","NYG","@CHI"],
+[17,"Chase Brown","RB","CIN","",15.4,15.0,15.0,13.4,"@CAR","@IND","BAL"],
+[17,"Jacory Croskey-Merritt","RB","WSH","",13.6,9.5,8.9,11.4,"ATL","@MIN","@JAX"],
+[17,"Cam Skattebo","RB","NYG","",9.9,9.5,12.4,10.6,"CLE","@DET","@DAL"],
+[17,"Ladd McConkey","WR","LAC","",13.0,13.5,12.0,11.3,"SF","@MIA","KC"],
+[17,"Denzel Boston","WR","CLE","Q",11.0,11.2,10.9,9.3,"@NYG","@BAL","IND"],
+[17,"Adonai Mitchell","WR","NYJ","",10.1,9.7,8.6,9.4,"@ARI","NE","MIN"],
+[17,"Keenan Allen","WR","SF","",7.5,6.8,7.5,10.1,"@LAC","@KC","PHI"],
+[17,"Brock Bowers","TE","LV","",13.4,16.5,15.1,17.6,"DEN","TEN","@ARI"],
+[17,"Spencer Shrader","K","IND","",11.5,10.8,10.0,10.3,"@TEN","CIN","@CLE"],
+[17,"Seahawks D/ST","D/ST","SEA","",9.6,7.8,7.2,9.5,"@PHI","LAR","@CAR"],
+[18,"Jordan Love","QB","GB","",20.3,16.6,18.1,19.8,"MIA","@CHI","HOU"],
+[18,"Matthew Stafford","QB","LAR","",15.6,9.0,11.4,14.0,"DAL","@SEA","@TB"],
+[18,"Javonte Williams","RB","DAL","Q",15.5,16.1,20.2,17.9,"@LAR","JAX","NYG"],
+[18,"Bhayshul Tuten","RB","JAX","",15.2,18.6,15.4,15.4,"@HOU","@DAL","WSH"],
+[18,"Ja'Marr Chase","WR","CIN","",21.5,20.3,21.2,19.1,"@CAR","@IND","BAL"],
+[18,"Khalil Shakir","WR","BUF","",11.5,11.0,11.9,11.3,"CHI","@DEN","@MIA"],
+[18,"Rashee Rice","WR","KC","",9.6,9.5,9.7,9.9,"NE","SF","@LAC"],
+[18,"Jaylen Waddle","WR","DEN","",9.2,8.3,8.5,9.4,"@LV","BUF","@NE"],
+[18,"Ryan Flournoy","WR","DAL","",7.5,7.7,8.3,8.6,"@LAR","JAX","NYG"],
+[18,"George Kittle","TE","SF","",14.1,12.9,14.0,14.3,"@LAC","@KC","PHI"],
+[18,"Dalton Kincaid","TE","BUF","",7.8,7.5,8.1,9.8,"CHI","@DEN","@MIA"],
+[18,"Chris Boswell","K","PIT","",9.9,10.1,10.1,9.5,"BAL","CAR","@TEN"],
+[18,"Bears D/ST","D/ST","CHI","",4.3,6.1,4.3,7.3,"@BUF","GB","DET"]];
+const SD=23.71;
+const T={7:['Glum City Shankers','10-4',1],18:['Noogie Monsters','10-4',2],3:['Stinky Stinky','9-5',3],11:['Team Fart (dart)','9-5',4],1:['Who Stole The Breeceka','8-6',5],16:['1 Algo 7 Wins','7-7',6],10:['the CHRIStening','7-7',7],14:['Matthew GoldenShower','7-7',8],6:['The Chosen Won','6-8',9],12:['Captain Gryu The Winter Soldier','6-8',10],17:['Alec pierced my tit','6-8',11],13:["We don't BOlieve",'5-9',12],15:['It Will Never End','5-9',13],8:['Gaeleb williams','3-11',14]};
+const R1=[[11,1],[3,16],[18,10]],CO=[[14,6],[12,17],[13,15]],ALIVE=[7,18,3,11,1,16,10];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const f1=n=>n.toFixed(1),pc=x=>Math.round(x*100)+'%';
+const out=new Set();const key=p=>p[0]+'|'+p[1];
+const FX=['RB','WR','TE'];
+function best(t,w){const pl=P.filter(p=>p[0]===t&&!out.has(key(p))&&p[5+w]>0).sort((a,b)=>b[5+w]-a[5+w]);const used=new Set(),L=[];
+ for(const s of ['QB','RB','RB','WR','WR','TE','FLEX','K','D/ST']){const p=pl.find(p=>!used.has(p)&&(p[2]===s||s==='FLEX'&&FX.includes(p[2])));
+  if(p){used.add(p);L.push({s,p,v:p[5+w]})}else L.push({s,p:null,v:s==='D/ST'?6:0})}
+ return {L,t:L.reduce((a,x)=>a+x.v,0)}}
+const erf=x=>{const t=1/(1+.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x<0?-y:y};
+const wp=(a,b)=>.5*(1+erf((a-b)/(SD*2)));
+function title(){const M={};ALIVE.forEach(t=>M[t]=[0,1,2].map(w=>best(t,w).t));const W=(a,b,w)=>wp(M[a][w],M[b][w]);
+ const r={7:1},f={},c={};R1.forEach(([a,b])=>{r[a]=W(a,b,0);r[b]=1-r[a]});
+ const semi={7:[11,1],11:[7],1:[7],3:[18,10],16:[18,10],18:[3,16],10:[3,16]},top=[7,11,1];
+ ALIVE.forEach(t=>f[t]=r[t]*semi[t].reduce((s,o)=>s+r[o]*W(t,o,1),0));
+ ALIVE.forEach(t=>c[t]=f[t]*ALIVE.filter(o=>top.includes(o)!==top.includes(t)).reduce((s,o)=>s+f[o]*W(t,o,2),0));
+ return {r,f,c}}
+const nm=t=>esc(T[t][0]);
+function drawOdds(){const o=title(),s=[...ALIVE].sort((a,b)=>o.c[b]-o.c[a]),mx=o.c[s[0]];
+ $('oddsb').innerHTML=s.map((t,i)=>`<tr${i?'':' class="top"'}><td class="n">${T[t][2]}</td><td>${nm(t)}</td><td class="n">${t===7?'Bye':pc(o.r[t])}</td><td class="n">${pc(o.f[t])}</td><td class="n">${f1(o.c[t]*100)}%</td><td><div class="tr"><div class="f" style="width:${o.c[t]/mx*100}%"></div></div></td></tr>`).join('');
+ const n=[...out].map(k=>k.split('|')[1]);
+ $('oddsnote').textContent=n.length?'Odds changed by the predictor below. Ruled out: '+n.join(', ')+'.':'';
+ const bar='var(--bar)',row=(x,y,w,t,p)=>`<text x="${x+14}" y="${y}" font-size="14" font-weight="600" fill="var(--ink)"><tspan fill="var(--red)" font-weight="700">${T[t][2]}</tspan>  ${nm(t)}</text><text x="${x+w-12}" y="${y}" text-anchor="end" font-size="13" fill="var(--soft)">${p}</text>`;
+ const box=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h||58}" rx="6" fill="var(--panel)" stroke="var(--line)"/>`;
+ const gm=(y,a,b)=>box(20,y,264)+row(20,y+24,264,a,pc(o.r[a]))+row(20,y+46,264,b,pc(o.r[b]));
+ const tx=(x,y,s)=>`<text x="${x}" y="${y}" font-size="14" fill="var(--soft)">${s}</text>`;
+ $('bk').innerHTML=`<svg viewBox="0 0 820 390" role="img" aria-label="Playoff bracket. Shankers have the bye and play the winner of Team Fart and Breeceka. The winner of Noogie and the CHRIStening plays the winner of Stinky and 1 Algo."><g font-size="12" font-weight="700" fill="var(--soft)"><text x="20" y="24">WEEK 15</text><text x="330" y="24">WEEK 16</text><text x="610" y="24">WEEK 17</text></g><g fill="none" stroke="${bar}" stroke-width="1.5"><path d="M284 69H306V109H330M284 149H306V109M284 249H306V289H330M284 329H306V289M560 109H585V199H610M560 289H585V199"/></g>`+
+ box(20,40,264)+row(20,64,264,7,'Bye')+tx(34,86,'Plays 4 vs 5 winner')+gm(120,11,1)+gm(220,18,10)+gm(300,3,16)+
+ box(330,80,230)+row(330,104,230,7,'')+tx(344,126,'Winner of 4 vs 5')+box(330,260,230)+tx(344,284,'Winner of 2 vs 7')+tx(344,306,'Winner of 3 vs 6')+
+ `<rect x="610" y="170" width="190" height="58" rx="6" fill="#141516"/><text x="705" y="196" text-anchor="middle" style="font-family:Barlow Condensed,sans-serif" font-size="20" font-weight="800" fill="#fff">FORTNITERS TITLE</text><text x="705" y="216" text-anchor="middle" font-size="12" fill="#b4b9c0">Semifinal winners</text></svg>`}
+
+let A=1,B=11,W=0;
+const opts=Object.entries(T).sort((a,b)=>a[1][2]-b[1][2]).map(([i,t])=>`<option value="${i}">${t[2]}. ${esc(t[0])}</option>`).join('');
+$('ta').innerHTML=$('tb').innerHTML=opts;
+function draw(){$('ta').value=A;$('tb').value=B;[...$('wk').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===W));
+ const a=best(A,W),b=best(B,W),p=wp(a.t,b.t),pa=Math.round(p*100);
+ $('res').innerHTML=`<div><div class="nm">${nm(A)}</div><div class="pc">${pa}%</div><div class="pt">${f1(a.t)} projected</div></div><div class="r"><div class="nm">${nm(B)}</div><div class="pc">${100-pa}%</div><div class="pt">${f1(b.t)} projected</div></div><div class="split"><div style="width:${p*100}%"></div></div>`;
+ const list=(t,x,y)=>x.L.map((e,i)=>{const w=e.v>y.L[i].v?' win':'';return e.p?`<button class="pl${w}" data-k="${esc(key(e.p))}" title="Rule out ${esc(e.p[1])}"><span class="s">${e.s}</span><span>${esc(e.p[1])}${e.p[4]==='Q'||e.p[4]==='D'?` <span class="q">${e.p[4]}</span>`:''}<small>${e.p[3]} ${e.p[9+W][0]==='@'?'at '+e.p[9+W].slice(1):'vs '+e.p[9+W]}</small></span><span class="v">${f1(e.v)}</span></button>`:`<button class="pl${w}" disabled><span class="s">${e.s}</span><span>${e.s==='D/ST'?'Waiver pickup':'Nobody left'}</span><span class="v">${f1(e.v)}</span></button>`}).join('');
+ $('la').innerHTML=list(A,a,b);$('lb').innerHTML=list(B,b,a);
+ $('outs').innerHTML=out.size?'Ruled out: '+[...out].map(k=>`<button data-k="${esc(k)}">${esc(k.split('|')[1])} ×</button>`).join('')+'<button data-k="*">Reset all</button>':'Nobody ruled out.'}
+$('ta').onchange=e=>{const v=+e.target.value;if(v===B)B=A;A=v;draw()};
+$('tb').onchange=e=>{const v=+e.target.value;if(v===A)A=B;B=v;draw()};
+$('wk').onclick=e=>{const b=e.target.closest('button');if(b){W=+b.dataset.w;draw()}};
+for(const i of ['la','lb'])$(i).onclick=e=>{const b=e.target.closest('button[data-k]');if(b){out.add(b.dataset.k);draw();drawOdds()}};
+$('outs').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.k==='*'?out.clear():out.delete(b.dataset.k);draw();drawOdds()};
+
+const tot=t=>best(t,0).t;
+$('ticker').insertAdjacentHTML('beforeend',[...R1,...CO].map(([a,b],i)=>{const p=Math.round(wp(tot(a),tot(b))*100);return `<div class="game"><b>${nm(a)}</b><span>${p}%</span><br><b>${nm(b)}</b><span>${100-p}%</span><i>${i<3?'Playoffs':'Consolation'}</i></div>`}).join('')+'<div class="game"><b>Glum City Shankers</b><span>Bye</span><br><b>Gaeleb williams</b><span>Bye</span><i>Off this week</i></div>');
+
+const GM=[
+[1,11,'Breeceka have the edge at quarterback, receiver and tight end. Team Fart’s answer is the ground game, where Blake Corum projects for 19.5 and Jaylen Warren for 15.5.','Team Fart won the regular-season meeting in Week 7, 126.12 to 92.72.'],
+[3,16,'The closest game on the board, if 1 Algo sort themselves out. They had no defense on the roster and Jahmyr Gibbs sitting in the IR spot. Without Gibbs, their chances drop from 48% to 35%.','1 Algo won in Week 4, 147.80 to 92.72.'],
+[18,10,'Joe Burrow and Christian McCaffrey can beat anyone on a good day. The drop-off after Chris Olave and Luther Burden III is the problem. Noogie have no such hole outside of defense.','Noogie won in Week 10, 128.60 to 103.86.']];
+$('games').innerHTML=GM.map(g=>{const a=tot(g[0]),b=tot(g[1]),p=Math.round(wp(a,b)*100);return `<div class="card hot"><span class="tag">${p}% to ${100-p}%</span><h3>${nm(g[0])} vs ${nm(g[1])}</h3><div class="meta">${T[g[0]][2]} seed vs ${T[g[1]][2]} seed · best lineups ${f1(a)} to ${f1(b)}</div><p>${g[2]}</p><p style="margin:0">${g[3]}</p></div>`}).join('');
+
+const KP=(t,names)=>`<table class="kp"><thead><tr><th>Key players</th><th class="n">Season avg</th><th class="n">Wk 15</th><th class="n">Wk 16</th><th class="n">Wk 17</th></tr></thead><tbody>${names.map(n=>{const p=P.find(p=>p[0]===t&&p[1]===n);return `<tr><td><b>${esc(n)}</b></td><td class="n">${f1(p[8])}</td>${[5,6,7].map(i=>`<td class="n">${p[i]?f1(p[i]):'–'}</td>`).join('')}</tr>`}).join('')}</tbody></table>`;
+const K=[
+[7,'Won six straight and averaged 140.2 over the last four, the best run in the league.',['Brock Purdy','Chuba Hubbard','Amon-Ra St. Brown','Zach Charbonnet'],['Survive Week 16. It is their lowest projection of the three weeks at 126.9, and Breeceka project for 129.9.','Switch defenses. The Packers scored zero last week and project for 3.9 in Week 16. The Browns, already on the bench, project for 7.3.','Use the week off to watch Quinshon Judkins, who is in concussion protocol. Healthy, he is their best flex in Week 17.']],
+[18,'Ten wins and a lineup already set the right way. No bench fixes needed.',['Ja’Marr Chase'.replace('’',"'"),'Jordan Love','Javonte Williams','Bhayshul Tuten'],['Keep both running backs on the field. Williams has an ankle injury but is expected to play. Without him, their title odds fall from 13% to 3%.','Upgrade the defense. The Bears scored -1 last week and project for 4.3. The Jets were a free agent Wednesday and project for 7.8.','Let Chase carry it. He projects for 20 or more all three weeks.']],
+[3,'Two straight losses, but they just scored 151.16 in one of them.',['Jaxon Smith-Njigba','Tony Pollard','Jonah Coleman','Jayden Daniels'],['Ride Smith-Njigba. He averages 25.9 and is coming off 42.1. Without him their title odds drop from 11% to 4%.','Play the matchups at quarterback: Daniels now, then Spencer Rattler against Arizona in Week 16 (18.4 to 14.0).','Find help at tight end and flex. Neither spot projects above 9.3 in any week.']],
+[11,'Nine wins, the stingiest points-against total in the league, and a hard first-round draw.',['Blake Corum','Jaylen Warren','Drake London','George Pickens'],['Win on the ground. Corum and Warren combine for 35.0 projected points this week.','Get something at tight end. Darren Waller is questionable, and Colston Loveland does not project to be back until Week 17.','Win ugly. They allowed fewer points than anyone this season at 1,400.4, so a decent score may be enough.']],
+[1,'Second-best title odds from the 5 seed, with the top projection of any playoff team in Week 16.',['Bijan Robinson','Christian Watson','Isaiah Likely','Anthony Richardson Sr.'],['Feed off Bijan. He projects for 19.4, 21.0 and 23.3. Lose him and the title odds go from 19% to under 9%.','Start Richardson this week, then go back to Trevor Lawrence if he clears concussion protocol. Lawrence projects for 20.9 in Week 16.','Watch Bucky Irving’s status. If he sits, Sean Tucker becomes a starter at 14.2. If he plays, Tucker goes back to the bench.']],
+[16,'The most talent of any low seed, and the most homework to do before kickoff.',['Jahmyr Gibbs','Patrick Mahomes','Josh Jacobs','Derrick Henry'],['Get Gibbs out of the IR spot. He averages 29.4, and the Lions’ early plan is for him to play. They have the roster room.','Pick up a defense. They did not have one on Wednesday, and an empty spot scores nothing.','Hope Mahomes’ hamstring holds up. He says he will play Monday night against New England.']],
+[10,'The longest odds, but Burrow and McCaffrey give them a chance every week.',['Joe Burrow','Christian McCaffrey','Chris Olave','Luther Burden III'],['Get a huge game from Burrow or McCaffrey. They are 39% of the projected points this week.','Replace Tucker Kraft. His season looks over with an MCL tear, and Michael Mayer projects for just 6.0.','Start Chris Godwin Jr. over Tank Dell in the flex if he is active. He is expected back this week.']]];
+const o0=title();
+$('keycards').innerHTML=K.map((k,i)=>`<div class="card${i===0?' hot':''}"><span class="tag">${f1(o0.c[k[0]]*100)}% to win the title</span><h3>${nm(k[0])}</h3><div class="meta">${T[k[0]][2]} seed · ${T[k[0]][1]}</div><p>${k[1]}</p>${KP(k[0],k[2])}<h4>Keys to winning it all</h4><ul>${k[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const C=[
+[14,'Plays The Chosen Won. Deebo Samuel Sr. (questionable) should start over Saquon Barkley if he is active.',['Josh Allen','Matthew Golden','James Cook III']],
+[6,'Plays Matthew GoldenShower. CeeDee Lamb comes off the bye as the star of this lineup.',['CeeDee Lamb','Ashton Jeanty','Tee Higgins']],
+[12,'Plays Alec pierced my tit. Trey McBride is on the bench behind Colby Parkinson, and that needs to change.',['Trey McBride','Mike Evans','Bucky Irving']],
+[17,'Plays Captain Gryu. A 10-point edge if both sides start their best.',['Chase Brown','Brock Bowers','Jacory Croskey-Merritt']],
+[13,"Plays It Will Never End. Won two straight to finish the season.",['Jonathan Taylor','Bo Nix','Tetairoa McMillan']],
+[15,"Plays We don't BOlieve. Won the Week 12 meeting, 139.04 to 123.96.",['Kenneth Walker III','Justin Jefferson','Harold Fannin Jr.']],
+[8,'Off this week after finishing last at 3-11.',['Cam Ward','Carnell Tate','Travis Kelce']]];
+$('restcards').innerHTML=C.map(k=>`<div class="card"><h3>${nm(k[0])}</h3><div class="meta">${T[k[0]][2]} seed · ${T[k[0]][1]}</div><p>${k[1]}</p>${KP(k[0],k[2])}</div>`).join('');
+drawOdds();draw();
+}
+</script>
+</body>
+</html>
